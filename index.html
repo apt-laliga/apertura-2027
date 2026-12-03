@@ -176,7 +176,21 @@ section{padding:clamp(72px,11vw,140px) 0}
 .zona li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--amarillo)}
 .zona .btn{margin-top:auto;justify-content:center}
 .comun{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.regla{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;margin-top:26px;padding:24px 28px;border:1px solid var(--linea);border-left:3px solid var(--amarillo);border-radius:6px;background:var(--negro)}
+.regla b{display:block;font-family:var(--titulo);font-weight:400;font-size:1.9rem;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.regla span{display:block;margin-top:6px;color:var(--gris);font-size:.95rem;max-width:34em}
 .comun span{border:1px solid var(--linea);border-radius:999px;padding:.55em 1.1em;font-size:.84rem;font-weight:600;color:#DCE4F5}
+
+/* clubes */
+.escudos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.escudos li{display:flex;flex-direction:column;gap:9px;text-align:center}
+.escudos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#fff}
+.escudos span{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);line-height:1.25}
+.mas-clubes{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.mas-clubes li{border:1px solid var(--linea);border-radius:999px;padding:.5em 1em;font-size:.82rem;font-weight:600;color:#DCE4F5}
+.nota-clubes{margin:18px 0 0;color:var(--gris-2);font-size:.76rem}
+@media (max-width:980px){.escudos{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:640px){.escudos{grid-template-columns:repeat(3,1fr);gap:12px}}
 
 /* final */
 .mosaico{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
@@ -498,7 +512,51 @@ footer a:hover{color:var(--amarillo)}
     </div>
     <div class="comun ap">
       <span>Categorías de 4ta a 8va</span><span>Damas y caballeros</span><span>Arranca en marzo de 2027</span><span>Mismo precio en las tres zonas</span>
+    <span>1 partido por domingo, entre las 9 y las 15 hs</span><span>Mínimo 7 partidos por torneo</span><span>Hasta 11 partidos si tu equipo clasifica</span>
     </div>
+    <div class="regla ap">
+      <div><b>Reglamento de La Liga</b><span>Formato, series, playoffs, W.O. y todo lo que tiene que saber tu equipo antes de anotarse.</span></div>
+      <a class="btn btn-linea" href="assets/docs/reglamento-apt-la-liga.pdf" download="Reglamento APT La Liga.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Descargar reglamento (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLUBES ============ -->
+<section class="clubes" id="clubes">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker"><b>Zona Norte</b> · Caballeros y damas</div>
+      <h2>Ellos ya juegan <span class="am">La Liga.</span></h2>
+      <p>Estos son algunos de los clubes y countries que se anotaron en Zona Norte. El próximo puede ser el tuyo.</p>
+    </div>
+    <ul class="escudos ap">
+      <li><img loading="lazy" src="assets/img/clubes/aera.webp" alt="Logo de Aera"><span>Aera</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/afalp.webp" alt="Logo de Afalp"><span>Afalp</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/aranjuez.webp" alt="Logo de Aranjuez"><span>Aranjuez</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/aranzazu.webp" alt="Logo de Aranzazu"><span>Aranzazu</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/bm-sports.webp" alt="Logo de BM Sports"><span>BM Sports</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/campana-padel.webp" alt="Logo de Campana Padel"><span>Campana Padel</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/campo-chico.webp" alt="Logo de Campo Chico"><span>Campo Chico</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/gattiker.webp" alt="Logo de Gattiker Padel"><span>Gattiker Padel</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/highland.webp" alt="Logo de Highland Park"><span>Highland Park</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/la-palmera.webp" alt="Logo de La Palmera"><span>La Palmera</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/los-cardales-padel-club.webp" alt="Logo de Los Cardales"><span>Los Cardales</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/marinas-golf.webp" alt="Logo de Marinas Golf"><span>Marinas Golf</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/nautico.webp" alt="Logo de Nautico Escobar"><span>Nautico Escobar</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/north-padel.webp" alt="Logo de North Padel"><span>North Padel</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/open-padel.webp" alt="Logo de Open Padel"><span>Open Padel</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/pica-padel-club.webp" alt="Logo de Pica Padel Club"><span>Pica Padel Club</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/roman-padel-academy.webp" alt="Logo de Roman Padel Academy"><span>Roman Padel Academy</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/san-fer-padel.webp" alt="Logo de San Fer Padel"><span>San Fer Padel</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/san-isidro-labrador.webp" alt="Logo de San Isidro Labrador"><span>San Isidro Labrador</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/saque-y-volea.webp" alt="Logo de Saque y Volea"><span>Saque y Volea</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/team-bancalari.webp" alt="Logo de Team Bancalari"><span>Team Bancalari</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/the-padel-spot.webp" alt="Logo de The Padel Spot"><span>The Padel Spot</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/vairo-benavidez.webp" alt="Logo de Vairo Benavidez"><span>Vairo Benavidez</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/west-open.webp" alt="Logo de West Open"><span>West Open</span></li>
+    </ul>
+    <ul class="mas-clubes ap"><li>Banco Nación</li><li>Devol Padel</li><li>El Aljibe</li><li>La Cantera</li><li>La Quinta Tenis y Padel</li><li>Las Praderas</li><li>Las Vias</li><li>Los Horneros</li><li>Melian Tenis y Padel</li><li>Padel Club Mitre</li><li>Padel Haus</li><li>Padel Pro</li><li>Pingüinos</li><li>Punto Padl</li><li>Rincon Campana</li><li>Team Campo</li><li>Torcuadel</li><li>WPC Campana</li><li>WPC Nordelta</li><li>WPC Pilar</li></ul>
+    <p class="nota-clubes">Equipos del Clausura 2026 en Zona Norte.</p>
   </div>
 </section>
 
@@ -593,7 +651,7 @@ footer a:hover{color:var(--amarillo)}
   <div class="cont">
     <img src="assets/img/logo.png" alt="Argentina Padel Tour La Liga">
     <div>Jugás amateur. Lo vivís profesional.</div>
-    <div><a href="https://www.instagram.com/aptlaliga/" rel="noopener">Instagram @aptlaliga</a> · <a class="wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">WhatsApp 11 6853-9779</a></div>
+    <div><a href="assets/docs/reglamento-apt-la-liga.pdf" download="Reglamento APT La Liga.pdf">Reglamento (PDF)</a> · <a href="https://www.instagram.com/aptlaliga/" rel="noopener">Instagram @aptlaliga</a> · <a class="wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">WhatsApp 11 6853-9779</a></div>
   </div>
 </footer>
 
@@ -655,12 +713,12 @@ footer a:hover{color:var(--amarillo)}
   var caja=document.getElementById("pase"); if(!caja) return;
   var cel=window.matchMedia("(max-width:640px)").matches;
   var fotos=[["hero-2","50%","Dos equipos festejan juntos en la red"],["hero-3","32%","Dos jugadoras se abrazan después de ganar"],
-             ["hero-4","55%","Un equipo junta las manos sobre la red"],["hero-5","78%","Un equipo festeja amontonado en la cancha"]];
+             ["hero-4","55%","Un equipo junta las manos sobre la red"],["hero-5b","50% 50%","Un equipo festeja amontonado en la cancha"]];
   function armar(){
     fotos.forEach(function(f){
       var p=document.createElement("picture"), im=new Image();
-      im.alt=f[2]; im.src="assets/img/"+f[0]+(cel?"-cel":"")+".webp?v=2";   // el ?v= obliga al navegador a bajar la foto nueva cuando se cambia
-      if(!cel) im.style.objectPosition=f[1]+" 40%"; else im.style.objectPosition="50% 30%";
+      im.alt=f[2]; im.src="assets/img/"+f[0]+(cel?"-cel":"")+".webp?v=3";   // el ?v= obliga al navegador a bajar la foto nueva cuando se cambia
+      if(!cel) im.style.objectPosition=f[1].indexOf(" ")>0?f[1]:f[1]+" 40%"; else im.style.objectPosition="50% 30%";
       p.appendChild(im); caja.insertBefore(p,caja.querySelector(".esquina"));
     });
     if(window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
