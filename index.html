@@ -182,6 +182,9 @@ section{padding:clamp(72px,11vw,140px) 0}
 .zona .btn{margin-top:auto;justify-content:center}
 .comun{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .regla{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;margin-top:26px;padding:24px 28px;border:1px solid var(--linea);border-left:3px solid var(--amarillo);border-radius:6px;background:var(--negro)}
+.regla.fisc{justify-content:flex-start;flex-wrap:nowrap;gap:26px;border-left-color:#2887BF}
+.regla.fisc span{max-width:46em}
+.regla .num{font-family:var(--titulo);font-size:4.2rem;line-height:.9;color:var(--amarillo);flex:none}
 .regla b{display:block;font-family:var(--titulo);font-weight:400;font-size:1.9rem;letter-spacing:.03em;text-transform:uppercase;line-height:1}
 .regla span{display:block;margin-top:6px;color:var(--gris);font-size:.95rem;max-width:34em}
 .comun span{border:1px solid var(--linea);border-radius:999px;padding:.55em 1.1em;font-size:.84rem;font-weight:600;color:#DCE4F5}
@@ -313,6 +316,7 @@ footer a:hover{color:var(--amarillo)}
 /* ---------- celular ---------- */
 @media (max-width:640px){
   body{font-size:16px}
+  .regla.fisc{flex-wrap:wrap;gap:8px}.regla .num{font-size:3.4rem}
   .barra img{height:50px}.marca{gap:10px}.marca span{font-size:1.45rem}
   .hero-foto img{object-position:50% 18%}
   .hero .fila .btn{flex:1 1 100%;justify-content:center}
@@ -536,6 +540,10 @@ footer a:hover{color:var(--amarillo)}
       <span>Categorías de 4ta a 8va</span><span>Damas y caballeros</span><span>Arranca en marzo de 2027</span><span>Mismo precio en las tres zonas</span>
     <span>1 partido por domingo, entre las 9 y las 15 hs</span><span>Mínimo 7 partidos por torneo</span><span>Hasta 11 partidos si tu equipo clasifica</span>
     </div>
+    <div class="regla fisc ap">
+      <div class="num">+10</div>
+      <div><b>Fiscales en todas las zonas</b><span>Todas las fechas se fiscalizan. Nuestro equipo de fiscales cae por sorpresa a los partidos y recategoriza cada vez que hace falta, para que juegues contra equipos de tu nivel.</span></div>
+    </div>
     <div class="regla ap" id="reglamento" style="scroll-margin-top:110px">
       <div><b>Reglamento de La Liga</b><span>Formato, series, playoffs, W.O. y todo lo que tiene que saber tu equipo antes de anotarse.</span></div>
       <a class="btn btn-linea" href="assets/docs/reglamento-apt-la-liga.pdf" download="Reglamento APT La Liga.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Descargar reglamento (PDF)</a>
@@ -674,7 +682,7 @@ footer a:hover{color:var(--amarillo)}
     <div class="lista ap">
       <details open><summary>¿Cuántos jugadores necesito para armar un equipo?</summary><p>De <strong>6 a 16 jugadores</strong>. En la fase de grupos juegan 4 por domingo (2 dobles) y en playoffs juegan 6 (3 dobles), así que con plantel largo se pueden ir turnando.</p></details>
       <details><summary>¿Cuándo se juega y cuántos partidos son?</summary><p><strong>Un partido por domingo, entre las 9 y las 15 hs.</strong> Todos los equipos juegan mínimo 7 partidos por torneo y, si tu equipo clasifica a playoffs, pueden ser hasta 11. Cada doble se juega al mejor de tres sets, con punto de oro.</p></details>
-      <details><summary>¿En qué categoría me anoto?</summary><p>Hay de <strong>4ta a 8va, en damas y en caballeros</strong>. Si es la primera vez de tu equipo, lo anotás en la categoría que mejor represente su nivel. En las primeras fechas la organización mira los partidos y puede reubicar a un equipo si quedó claramente por arriba o por abajo del resto.</p></details>
+      <details><summary>¿En qué categoría me anoto?</summary><p>Hay de <strong>4ta a 8va, en damas y en caballeros</strong>. Si es la primera vez de tu equipo, lo anotás en la categoría que mejor represente su nivel. Todas las fechas hay fiscales recorriendo las sedes: si un equipo quedó claramente por arriba o por abajo del resto, lo recategorizan.</p></details>
       <details><summary>¿Dónde se juega?</summary><p>De <strong>local y visitante</strong>, contra equipos de tu misma zona. Para ser local hacen falta dos canchas; si tu club tiene una sola, los dos dobles se juegan uno atrás del otro. Y si un domingo no tenés canchas, podés usar otra sede o pedirle una mano a la organización.</p></details>
       <details><summary>¿Qué pasa si llueve?</summary><p><strong>No se pierde el partido por la lluvia.</strong> Se reprograma de común acuerdo entre los capitanes o se pasa a una sede techada, con ayuda de la organización.</p></details>
       <details><summary>¿Y si un domingo mi equipo no puede?</summary><p>Los capitanes pueden <strong>acordar otro día u horario</strong> entre ellos y avisarle a la organización. Si no hay acuerdo, vale el horario del fixture.</p></details>
