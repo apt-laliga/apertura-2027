@@ -346,8 +346,8 @@ footer a:hover{color:var(--amarillo)}
   </div>
   <div class="hero-foto" id="pase">
     <picture class="on">
-      <source media="(max-width:640px)" srcset="assets/img/hero-celular.webp">
-      <img src="assets/img/hero-escritorio.webp" alt="Un equipo festeja en la cancha durante las finales de APT La Liga" fetchpriority="high">
+      <source media="(max-width:640px)" srcset="assets/img/hero-celular-2.webp">
+      <img src="assets/img/hero-escritorio-2.webp" alt="Un equipo festeja en la cancha durante las finales de APT La Liga" fetchpriority="high">
     </picture>
     <span class="esquina" aria-hidden="true"></span>
   </div>
@@ -659,7 +659,7 @@ footer a:hover{color:var(--amarillo)}
   function armar(){
     fotos.forEach(function(f){
       var p=document.createElement("picture"), im=new Image();
-      im.alt=f[2]; im.src="assets/img/"+f[0]+(cel?"-cel":"")+".webp";
+      im.alt=f[2]; im.src="assets/img/"+f[0]+(cel?"-cel":"")+".webp?v=2";   // el ?v= obliga al navegador a bajar la foto nueva cuando se cambia
       if(!cel) im.style.objectPosition=f[1]+" 40%"; else im.style.objectPosition="50% 30%";
       p.appendChild(im); caja.insertBefore(p,caja.querySelector(".esquina"));
     });
