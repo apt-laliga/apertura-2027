@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APT La Liga · Apertura 2027 · Torneo de padel por equipos</title>
+<meta name="description" content="Apertura 2027 de APT La Liga: torneo de padel amateur por equipos en Zona Norte, Zona Oeste y CABA. Arranca en marzo. Ranking oficial y nueva plataforma.">
+<!-- Vista previa al compartir el link (WhatsApp, Instagram). Si la landing se publica en otra dirección, cambiar estas tres URL. -->
+<link rel="canonical" href="https://apt-laliga.github.io/apertura-2027/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apt-laliga.github.io/apertura-2027/">
+<meta property="og:title" content="APT La Liga · Apertura 2027">
+<meta property="og:description" content="Padel amateur por equipos en Zona Norte, Zona Oeste y CABA. Arranca en marzo.">
+<meta property="og:image" content="https://apt-laliga.github.io/apertura-2027/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/icono.png">
+<link rel="apple-touch-icon" href="assets/img/icono.png">
+<meta name="theme-color" content="#0E1116">
+<style>
+@font-face{font-family:"Bebas Neue";src:url("assets/fuentes/BebasNeue-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("assets/fuentes/Montserrat-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --amarillo:#FCFC60; --navy:#1A4699; --negro:#0E1116; --negro-2:#151A22; --blanco:#FFFFFF;
+  --gris:#B9C2D6; --gris-2:#7C879C; --linea:rgba(255,255,255,.12); --verde:#85A584;
+  --titulo:"Bebas Neue",Impact,sans-serif; --texto:"Montserrat",Arial,sans-serif;
+  --ancho:1180px; --lado:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--negro);color:var(--blanco);font-family:var(--texto);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.cont{max-width:var(--ancho);margin:0 auto;padding:0 var(--lado)}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.01em;text-wrap:balance}
+.am{color:var(--amarillo)}
+.kicker{font-size:.76rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gris)}
+.kicker b{color:var(--amarillo);font-weight:700}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;background:var(--amarillo);color:var(--negro);font-weight:800;text-decoration:none;
+  padding:1em 1.5em;border-radius:4px;letter-spacing:.02em;font-size:.98rem;transition:transform .15s ease,box-shadow .15s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(252,252,96,.28)}
+.btn svg{width:1.25em;height:1.25em;flex:none}
+.btn-linea{background:transparent;color:var(--blanco);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.btn-linea:hover{box-shadow:inset 0 0 0 1.5px var(--blanco)}
+.btn-chico{padding:.7em 1.1em;font-size:.86rem}
+
+/* ---------- barra superior ---------- */
+.barra{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s ease,border-color .25s ease;border-bottom:1px solid transparent}
+.barra.fija{background:rgba(14,17,22,.92);backdrop-filter:blur(10px);border-color:var(--linea)}
+.barra .cont{display:flex;align-items:center;justify-content:space-between;height:70px}
+.barra img{height:44px;width:auto}
+.barra nav{display:flex;gap:28px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.barra nav a{text-decoration:none;opacity:.8}
+.barra nav a:hover{opacity:1;color:var(--amarillo)}
+
+/* ---------- hero ---------- */
+/* escritorio: texto a la izquierda, foto a la derecha (así el título no tapa las caras) */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);background:var(--negro);overflow:hidden}
+.hero-txt{align-self:center;padding:120px clamp(24px,4vw,56px) 64px max(var(--lado),calc((100vw - var(--ancho))/2 + var(--lado)));position:relative;z-index:2}
+.hero-foto{position:relative;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);margin-left:-5%}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:71% 40%}
+.hero-foto picture{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.hero-foto picture.on{opacity:1}
+.hero-foto::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(14,17,22,.55) 0%,rgba(14,17,22,0) 30%),linear-gradient(180deg,rgba(14,17,22,.55) 0%,rgba(14,17,22,0) 22%,rgba(14,17,22,0) 70%,rgba(14,17,22,.75) 100%)}
+.hero-foto .esquina{position:absolute;right:26px;bottom:26px;width:64px;height:64px;border-right:3px solid var(--amarillo);border-bottom:3px solid var(--amarillo);z-index:2}
+@media (min-width:1500px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(4rem,7.7vw,8.4rem);margin:16px 0 24px}
+.hero h1 span{display:block}
+.hero p.baj{max-width:30em;font-size:clamp(1rem,1.25vw,1.14rem);color:#E6EAF4;margin:0 0 28px}
+.hero .fila{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.precio-hoy{display:inline-flex;align-items:stretch;border:1.5px solid var(--amarillo);border-radius:4px;overflow:hidden;margin-bottom:26px;font-weight:700}
+.precio-hoy > span{padding:.55em .9em;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:.4em;white-space:nowrap}
+.precio-hoy > span:first-child{background:var(--amarillo);color:var(--negro)}
+.precio-hoy strong{font-family:var(--titulo);font-weight:400;font-size:1.7rem;letter-spacing:.02em;padding:.1em .5em 0;display:flex;align-items:center}
+
+/* ---------- cinta ---------- */
+.cinta{background:var(--amarillo);color:var(--negro);overflow:hidden;white-space:nowrap;font-family:var(--titulo);font-size:1.5rem;letter-spacing:.06em;padding:.5em 0 .38em;transform:rotate(-1.2deg) scale(1.03);margin:-14px 0 0;position:relative;z-index:2}
+.cinta div{display:inline-block;animation:correr 38s linear infinite}
+.cinta span{margin:0 1.1em}
+.cinta span::after{content:"●";font-size:.5em;vertical-align:middle;margin-left:2.2em;opacity:.55}
+@keyframes correr{to{transform:translateX(-50%)}}
+
+/* ---------- secciones ---------- */
+section{padding:clamp(72px,11vw,140px) 0}
+.enc{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
+.enc h2{font-size:clamp(3rem,8.4vw,6.6rem)}
+.enc p{max-width:38em;color:var(--gris);margin:0;font-size:1.06rem}
+
+/* números */
+.numeros{background:var(--navy);padding:clamp(44px,6vw,72px) 0}
+.numeros .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.num b{display:block;font-family:var(--titulo);font-weight:400;font-size:clamp(3.4rem,7vw,5.6rem);line-height:.9;color:var(--amarillo)}
+.num span{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#DCE4F5;display:block;margin-top:10px}
+
+/* novedades */
+.nov{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.nov article{background:var(--negro-2);border:1px solid var(--linea);padding:34px 30px 38px;position:relative;overflow:hidden;border-radius:6px}
+.nov article::before{content:attr(data-n);position:absolute;right:14px;top:-10px;font-family:var(--titulo);font-size:8.5rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.11)}
+.nov .et{display:inline-block;background:var(--amarillo);color:var(--negro);font-size:.68rem;font-weight:800;letter-spacing:.16em;padding:.42em .7em;border-radius:3px;margin-bottom:22px}
+.nov h3{font-size:2.9rem;margin-bottom:14px;position:relative}
+.nov p{margin:0;color:var(--gris);position:relative}
+
+/* precios */
+.precios{background:linear-gradient(180deg,var(--negro) 0%,#10172A 100%)}
+.escalera{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
+.esc{border:1px solid var(--linea);border-radius:6px;padding:26px 22px 24px;background:rgba(255,255,255,.03);position:relative;transition:transform .2s ease}
+.esc:nth-child(1){min-height:210px}.esc:nth-child(2){min-height:250px}.esc:nth-child(3){min-height:290px}.esc:nth-child(4){min-height:330px}
+.esc{display:flex;flex-direction:column;justify-content:flex-end}
+.esc .cuando{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.esc .monto{font-family:var(--titulo);font-size:clamp(2.6rem,4.6vw,4rem);line-height:1;margin:8px 0 4px}
+.esc .nota{font-size:.82rem;color:var(--gris-2)}
+.esc .sube{position:absolute;top:18px;left:22px;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--gris-2)}
+.esc.hoy{background:var(--amarillo);border-color:var(--amarillo);color:var(--negro);transform:translateY(-8px);box-shadow:0 22px 60px rgba(252,252,96,.2)}
+.esc.hoy .cuando,.esc.hoy .nota{color:rgba(14,17,22,.78)}
+.esc.hoy .sube{color:var(--negro);background:var(--negro);color:var(--amarillo);padding:.4em .7em;border-radius:3px;left:18px}
+.esc.paso{opacity:.38}
+.esc.paso .monto{text-decoration:line-through;text-decoration-thickness:2px}
+.aviso{margin-top:34px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;border-top:1px solid var(--linea);padding-top:30px}
+.aviso p{margin:0;font-size:1.12rem;max-width:34em}
+.aviso p b{color:var(--amarillo)}
+.senia{margin-top:30px;display:flex;align-items:center;gap:22px;border:1px solid var(--linea);border-left:4px solid var(--amarillo);border-radius:6px;padding:20px 24px;background:rgba(255,255,255,.03)}
+.senia b{font-family:var(--titulo);font-weight:400;font-size:clamp(2.4rem,4vw,3.2rem);line-height:1;color:var(--amarillo);white-space:nowrap}
+.senia p{margin:0;color:var(--gris);max-width:44em}
+.senia p strong{color:var(--blanco)}
+@media (max-width:640px){.senia{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}}
+.borrador{display:inline-block;border:1.5px dashed #ff9d4d;color:#ffb877;font-size:.74rem;font-weight:700;letter-spacing:.06em;padding:.35em .7em;border-radius:3px;margin-top:14px}
+
+/* ranking */
+.rank .cont{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,84px);align-items:center}
+.rank .cont > *{min-width:0}
+.rank ul{list-style:none;padding:0;margin:30px 0 34px;display:grid;gap:16px}
+.rank li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.rank li::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--amarillo);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center/contain no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1116' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E");background-color:var(--amarillo);background-size:62%;background-position:center;background-repeat:no-repeat}
+.rank li b{display:block;font-size:1.06rem}
+.rank li span{color:var(--gris);font-size:.95rem}
+.vola{font-size:.82rem;color:var(--gris-2);margin-top:18px}
+.pantalla{background:#0A0D12;border:1px solid var(--linea);border-radius:14px;padding:22px 22px 18px;box-shadow:0 40px 90px rgba(0,0,0,.55);position:relative}
+.pantalla::before{content:"";position:absolute;inset:-22px -22px auto auto;width:120px;height:120px;border-top:3px solid var(--amarillo);border-right:3px solid var(--amarillo);border-radius:0 6px 0 0;opacity:.9;pointer-events:none}
+.pantalla header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pantalla header b{font-family:var(--titulo);font-weight:400;font-size:1.7rem;letter-spacing:.04em}
+.pantalla header span{font-size:.66rem;font-weight:800;letter-spacing:.14em;background:rgba(252,252,96,.14);color:var(--amarillo);padding:.4em .7em;border-radius:3px}
+.fila-r{display:grid;grid-template-columns:34px 1fr 64px;gap:12px;align-items:center;padding:13px 10px;border-top:1px solid rgba(255,255,255,.07)}
+.fila-r i{font-style:normal;font-family:var(--titulo);font-size:1.5rem;color:var(--gris-2)}
+.fila-r u{text-decoration:none;display:block;height:11px;border-radius:6px;background:rgba(255,255,255,.14)}
+.fila-r em{font-style:normal;display:block;height:9px;border-radius:6px;background:rgba(255,255,255,.22);justify-self:end;width:100%}
+.fila-r.tu{background:var(--amarillo);border-radius:8px;border-color:transparent;color:var(--negro);margin:6px 0}
+.fila-r.tu i{color:var(--negro)}
+.fila-r .nom{font-weight:700;font-size:.95rem;line-height:1.25;min-width:0}
+.fila-r .nom span{display:block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris-2)}
+.fila-r.tu .nom{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.fila-r.tu .nom span{color:rgba(14,17,22,.7)}
+.fila-r.tu em{background:rgba(14,17,22,.75)}
+.fila-r.tu + .fila-r{border-top-color:transparent}
+.pantalla small{display:block;margin-top:14px;color:var(--gris-2);font-size:.72rem}
+.tira{overflow:hidden;margin-top:clamp(48px,7vw,90px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.juego{display:flex;gap:14px;width:max-content;animation:pasar 84s linear infinite}
+.tira:hover .juego{animation-play-state:paused}
+.juego img{width:clamp(170px,19vw,280px);aspect-ratio:3/4;object-fit:cover;border-radius:6px;filter:saturate(1.08);flex:none}
+@keyframes pasar{to{transform:translateX(calc(-50% - 7px))}}
+
+/* zonas */
+.zonas{background:var(--negro-2)}
+.zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.zona{border:1px solid var(--linea);border-radius:6px;padding:30px 28px 28px;background:var(--negro);display:flex;flex-direction:column;position:relative}
+.zona .nuevo{position:absolute;top:22px;right:22px;font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--negro);background:var(--amarillo);padding:.4em .65em;border-radius:3px}
+.zona h3{font-size:3.3rem}
+.zona .fmt{font-size:.74rem;font-weight:800;letter-spacing:.2em;color:var(--amarillo);margin:8px 0 20px}
+.zona ul{list-style:none;padding:0;margin:0 0 26px;color:var(--gris);font-size:.95rem;display:grid;gap:9px}
+.zona li{padding-left:18px;position:relative}
+.zona li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--amarillo)}
+.zona .btn{margin-top:auto;justify-content:center}
+.comun{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.comun span{border:1px solid var(--linea);border-radius:999px;padding:.55em 1.1em;font-size:.84rem;font-weight:600;color:#DCE4F5}
+
+/* final */
+.mosaico{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.mosaico figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:#111}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mosaico figure:hover img{transform:scale(1.04)}
+.m1{grid-column:span 8;aspect-ratio:16/10}.m2{grid-column:span 4;aspect-ratio:8/10}
+.m3{grid-column:span 4;aspect-ratio:1/1}.m4{grid-column:span 4;aspect-ratio:1/1}.m5{grid-column:span 4;aspect-ratio:1/1}
+.m6{grid-column:span 5;aspect-ratio:5/4}.m7{grid-column:span 7;aspect-ratio:7/4}
+.esq::before,.esq::after{content:"";position:absolute;width:42px;height:42px;z-index:2;pointer-events:none}
+.esq::before{left:14px;top:14px;border-left:2.5px solid var(--amarillo);border-top:2.5px solid var(--amarillo)}
+.esq::after{right:14px;bottom:14px;border-right:2.5px solid var(--amarillo);border-bottom:2.5px solid var(--amarillo)}
+.datos-final{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:22px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.datos-final b{color:var(--amarillo)}
+.voces-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(48px,7vw,84px)}
+.voces-eq blockquote{margin:0;background:var(--negro-2);border:1px solid var(--linea);border-top:3px solid var(--amarillo);border-radius:6px;padding:30px 30px 26px;display:flex;flex-direction:column}
+.voces-eq p{margin:0 0 22px;font-size:1.16rem;font-weight:500;line-height:1.5}
+.voces-eq cite{margin-top:auto;font-style:normal;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.voces-eq cite b{display:block;font-family:var(--titulo);font-weight:400;font-size:1.9rem;letter-spacing:.03em;color:var(--amarillo);line-height:1;margin-bottom:6px}
+.voces{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(34px,5vw,56px)}
+.voces blockquote{margin:0;border-left:3px solid var(--amarillo);padding:4px 0 4px 22px}
+.voces p{margin:0 0 14px;font-size:1.12rem;font-weight:500;line-height:1.45}
+.voces cite{font-style:normal;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris-2)}
+
+/* camino */
+.camino{background:radial-gradient(90% 70% at 88% 0%,rgba(26,70,153,.6) 0%,rgba(26,70,153,0) 62%),radial-gradient(70% 60% at 0% 100%,rgba(26,70,153,.28) 0%,rgba(26,70,153,0) 60%),linear-gradient(180deg,#0A1022 0%,#0E1116 100%);position:relative;overflow:hidden;border-top:1px solid var(--linea)}
+.camino .enc p{color:#DCE4F5}
+.anio{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.mes{padding:26px 28px 8px 0;border-top:2px solid rgba(255,255,255,.28);position:relative}
+.mes::after{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--amarillo)}
+.mes span{font-size:.76rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--amarillo)}
+.mes h3{font-size:clamp(2.3rem,3.6vw,3.1rem);margin:10px 0 10px}
+.mes p{margin:0;color:#DCE4F5;font-size:.95rem;max-width:22em}
+.mes.fin h3{color:var(--amarillo)}
+.extra{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(54px,8vw,96px)}
+.extra figure{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#111}
+.extra .esq::after{display:none}
+.extra figure img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 42%}
+.extra figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 14px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,rgba(14,17,22,0),rgba(14,17,22,.88))}
+.extra-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.extra-2 figure{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#111}
+.extra-2 img{width:100%;aspect-ratio:5/2;object-fit:cover}
+.extra-2 figcaption{position:absolute;inset:auto 0 0 0;padding:30px 16px 12px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,rgba(14,17,22,0),rgba(14,17,22,.88))}
+.extra{margin-bottom:0}
+.extra ul{list-style:none;margin:20px 0 0;padding:0}
+.extra li{padding:16px 0;border-top:1px solid rgba(255,255,255,.22)}
+.extra li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.extra li b{display:block;font-family:var(--titulo);font-weight:400;font-size:1.9rem;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.extra li span{display:block;margin-top:5px;color:#DCE4F5;font-size:.93rem}
+
+/* sponsors */
+.spons{padding:clamp(48px,6vw,76px) 0;border-bottom:1px solid var(--linea)}
+.spons .cont{display:grid;gap:26px;justify-items:center;text-align:center}
+.spons ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px clamp(30px,5vw,64px)}
+.spons img{height:calc(var(--h) * var(--k,1));width:auto;opacity:.92}
+
+/* cierre */
+.cierre{position:relative;isolation:isolate;text-align:center;padding:clamp(96px,15vw,190px) 0}
+.cierre img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--negro) 0%,rgba(14,17,22,.72) 35%,rgba(14,17,22,.82) 70%,var(--negro) 100%)}
+.cierre h2{font-size:clamp(3.4rem,10.5vw,8.6rem);margin:16px 0 22px}
+.cierre p{max-width:32em;margin:0 auto 32px;color:#E6EAF4;font-size:1.1rem}
+.cierre .btn{font-size:1.06rem;padding:1.1em 1.8em}
+footer{padding:44px 0 110px;color:var(--gris-2);font-size:.86rem}
+footer .cont{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer img{height:64px;width:auto}
+footer a{text-decoration:none;color:var(--gris)}
+footer a:hover{color:var(--amarillo)}
+
+/* barra fija inferior (celular) */
+.pie-fijo{position:fixed;inset:auto 0 0 0;z-index:60;background:rgba(14,17,22,.96);backdrop-filter:blur(10px);border-top:1px solid var(--linea);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s ease}
+.pie-fijo.ver{transform:none}
+.pie-fijo div{line-height:1.15}
+.pie-fijo small{display:block;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.pie-fijo b{font-family:var(--titulo);font-weight:400;font-size:1.65rem;color:var(--amarillo);letter-spacing:.02em}
+
+/* aparición al bajar (solo si hay JavaScript) */
+.js .ap{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .ap.ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.juego{animation:none}.tira{overflow-x:auto}.js .ap{opacity:1;transform:none;transition:none}.cinta div{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- tablet ---------- */
+@media (max-width:980px){
+  .barra nav{display:none}
+  /* portada apilada: foto arriba, texto abajo */
+  .hero{display:flex;flex-direction:column-reverse;min-height:0}
+  .hero-foto{height:62svh;min-height:380px;clip-path:none;margin:0}
+  .hero-foto::after{background:linear-gradient(180deg,rgba(14,17,22,.6) 0%,rgba(14,17,22,0) 24%,rgba(14,17,22,0) 55%,var(--negro) 100%)}
+  .hero-foto .esquina{display:none}
+  .hero-txt{padding:0 var(--lado) 44px;margin-top:-92px}
+  .hero h1{font-size:clamp(4rem,15.5vw,7.5rem)}
+  .nov{grid-template-columns:1fr}
+  .rank .cont{grid-template-columns:1fr}
+  .zgrid{grid-template-columns:1fr}
+  .voces{grid-template-columns:1fr;gap:30px}
+  .voces-eq{grid-template-columns:1fr}
+  .anio,.extra,.extra-2{grid-template-columns:1fr}
+  .numeros .cont{grid-template-columns:1fr 1fr;gap:34px 20px}
+}
+/* ---------- celular ---------- */
+@media (max-width:640px){
+  body{font-size:16px}
+  .barra .cont{height:60px}.barra img{height:38px}
+  .hero-foto img{object-position:50% 18%}
+  .hero .fila .btn{flex:1 1 100%;justify-content:center}
+  .precio-hoy{flex-wrap:wrap}
+  .cinta{font-size:1.2rem}
+  .escalera{grid-template-columns:1fr;gap:10px}
+  .btn{white-space:normal;text-align:center;justify-content:center}
+  .esc,.esc:nth-child(n){min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:18px 18px}
+  .esc .sube{position:static;grid-column:1;justify-self:start}
+  .esc.hoy .sube{left:auto}
+  .esc .cuando{grid-column:1}
+  .esc .monto{margin:0;font-size:2.5rem;grid-column:2;grid-row:1 / span 2}
+  .esc .nota{display:none}
+  .esc.hoy{transform:none}
+  .rank .btn{width:100%}
+  .aviso .btn{flex:1 1 100%;justify-content:center}
+  .mosaico{gap:8px}
+  .m1,.m7{grid-column:span 12;aspect-ratio:4/3}.m2,.m6{grid-column:span 12;aspect-ratio:4/3}
+  .m3,.m4{grid-column:span 6}.m5{display:none}
+  .anio{gap:30px}
+  .extra .esq::before{width:28px;height:28px}
+  .extra figure img{aspect-ratio:3/2}
+  .spons li{--k:.72}
+  .pie-fijo{display:flex}
+  .pantalla::before{inset:-12px -8px auto auto;width:80px;height:80px}
+  .pantalla header{gap:10px}
+  .pantalla header b{font-size:1.4rem;white-space:nowrap}
+  .pantalla header span{white-space:nowrap;font-size:.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ BARRA ============ -->
+<div class="barra" id="barra">
+  <div class="cont">
+    <a href="#inicio" aria-label="APT La Liga, inicio"><img src="assets/img/logo.png" alt="Argentina Padel Tour La Liga"></a>
+    <nav aria-label="Secciones">
+      <a href="#novedades">Lo nuevo</a>
+      <a href="#precios">Precios</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#zonas">Zonas</a>
+    </nav>
+    <a class="btn btn-chico wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">Inscribir mi equipo</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="inicio">
+  <div class="hero-txt">
+    <div class="kicker"><b>Apertura 2027</b> · Arranca en marzo</div>
+    <h1><span>Armá tu equipo.</span><span class="am">Jugá el Apertura.</span></h1>
+    <p class="baj">El circuito de padel amateur más grande de Buenos Aires ahora se juega <strong>por equipos en las tres zonas</strong>: Zona Norte, Zona Oeste y CABA.</p>
+    <div class="precio-hoy" aria-live="polite">
+      <span>Precio de hoy</span><strong data-precio>$590.000</strong><span>por equipo · <i data-hasta style="font-style:normal">hasta el 31/12</i></span>
+    </div>
+    <div class="fila">
+      <a class="btn wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-2-1.200 7.400 7.400 0 0 1-1.400-1.700c-.1-.3 0-.4.1-.5l.4-.4.2-.4a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.300 2.800 2.800 0 0 0-.9 2.100 4.900 4.900 0 0 0 1 2.600 11.200 11.200 0 0 0 4.300 3.800c.6.3 1.100.4 1.400.5a3.500 3.500 0 0 0 1.600.1 2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .1-1.200c0-.1-.2-.2-.5-.300z"/></svg>
+        Escribinos EQUIPO
+      </a>
+      <a class="btn btn-linea" href="#precios">Ver los precios</a>
+    </div>
+  </div>
+  <div class="hero-foto" id="pase">
+    <picture class="on">
+      <source media="(max-width:640px)" srcset="assets/img/hero-celular.webp">
+      <img src="assets/img/hero-escritorio.webp" alt="Un equipo festeja en la cancha durante las finales de APT La Liga" fetchpriority="high">
+    </picture>
+    <span class="esquina" aria-hidden="true"></span>
+  </div>
+</header>
+
+<div class="cinta" aria-hidden="true"><div>
+  <span>Por equipos</span><span>Zona Norte</span><span>Zona Oeste</span><span>CABA</span><span>Ranking oficial</span><span>Arranca en marzo</span><span>Jugás amateur. Lo vivís profesional.</span>
+  <span>Por equipos</span><span>Zona Norte</span><span>Zona Oeste</span><span>CABA</span><span>Ranking oficial</span><span>Arranca en marzo</span><span>Jugás amateur. Lo vivís profesional.</span>
+</div></div>
+
+<!-- ============ NÚMEROS ============ -->
+<div class="numeros">
+  <div class="cont">
+    <div class="num ap"><b>+1.500</b><span>Jugadores activos</span></div>
+    <div class="num ap"><b>+50</b><span>Clubes y countries</span></div>
+    <div class="num ap"><b>3</b><span>Zonas, un mismo formato</span></div>
+    <div class="num ap"><b>172</b><span>Jugadores en la última final</span></div>
+  </div>
+</div>
+
+<!-- ============ NOVEDADES ============ -->
+<section id="novedades">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker"><b>Lo nuevo</b> · Temporada 2027</div>
+      <h2>La Liga <span class="am">sube de nivel.</span></h2>
+      <p>Tres cambios que hacen del Apertura 2027 un torneo distinto al que jugaste.</p>
+    </div>
+    <div class="nov">
+      <article class="ap" data-n="01">
+        <span class="et">FORMATO</span>
+        <h3>Todo por equipos</h3>
+        <p>Zona Oeste y CABA se suman al formato de Zona Norte. En 2027 las tres zonas se juegan por equipos, interclubes e intercountries: juntás a tu gente y salen a representar a su club contra los de su zona.</p>
+      </article>
+      <article class="ap" data-n="02">
+        <span class="et">RANKING</span>
+        <h3>Ranking individual</h3>
+        <p>Por primera vez, La Liga tiene ranking oficial, y es jugador por jugador. Vas a poder saber quién es el mejor de tu categoría y medirte con los mejores.</p>
+      </article>
+      <article class="ap" data-n="03">
+        <span class="et">SISTEMA</span>
+        <h3>Nueva plataforma</h3>
+        <p>Pasamos a Vola: un sistema muchísimo más completo y más profesional, con una interfaz simple que te va a volar la cabeza. Entrás desde el celular o la compu, sin instalar nada.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRECIOS ============ -->
+<section class="precios" id="precios">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker"><b>Inscripción</b> · Precio por equipo</div>
+      <h2>Cada mes <span class="am">sube.</span></h2>
+      <p>El valor es el mismo en Zona Norte, Zona Oeste y CABA, y depende del mes en que inscribas a tu equipo. Cuanto antes lo anotes, menos pagás.</p>
+    </div>
+    <div class="escalera" id="escalera">
+      <div class="esc ap" data-fin="2027-01-01"><span class="sube"></span><span class="cuando">Hasta el 31 de diciembre</span><span class="monto">$590.000</span><span class="nota">El precio más bajo</span></div>
+      <div class="esc ap" data-fin="2027-02-01"><span class="sube">+ $60.000</span><span class="cuando">Enero</span><span class="monto">$650.000</span><span class="nota">Por equipo</span></div>
+      <div class="esc ap" data-fin="2027-03-01"><span class="sube">+ $100.000</span><span class="cuando">Febrero</span><span class="monto">$750.000</span><span class="nota">Por equipo</span></div>
+      <div class="esc ap" data-fin="2027-04-01"><span class="sube">+ $100.000</span><span class="cuando">Marzo</span><span class="monto">$850.000</span><span class="nota">Por equipo</span></div>
+    </div>
+    <div class="aviso ap">
+      <p id="cuenta">Inscribiendo a tu equipo en diciembre pagás <b>$260.000 menos</b> que en marzo.</p>
+      <a class="btn wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">Inscribir a mi equipo</a>
+    </div>
+    <div class="senia ap">
+      <b>$200.000</b>
+      <p><strong>Congelá el precio con una seña.</strong> Señás $200.000 por equipo y te queda el valor del mes en que señaste, aunque después suba.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RANKING ============ -->
+<section class="rank" id="ranking">
+  <div class="cont">
+    <div class="ap">
+      <div class="kicker"><b>Nuevo sistema</b> · Vola</div>
+      <h2 style="font-size:clamp(3rem,7.4vw,5.9rem);margin-top:18px">Tu nombre en el <span class="am">ranking oficial.</span></h2>
+      <ul>
+        <li><div><b>Ranking individual, por categoría</b><span>Cada jugador tiene su lugar en el ranking oficial de La Liga.</span></div></li>
+        <li><div><b>Quién es el mejor de tu categoría</b><span>Vas a poder verlo y medirte con los mejores.</span></div></li>
+        <li><div><b>Un sistema más completo y más profesional</b><span>Una interfaz simple y sencilla que te va a volar la cabeza. Desde la web, sin instalar nada.</span></div></li>
+      </ul>
+      <a class="btn wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">Quiero estar en el ranking</a>
+      <p class="vola">Plataforma: Vola (vola.plus).</p>
+    </div>
+    <div class="pantalla ap" aria-label="Vista ilustrativa del ranking de jugadores">
+      <header><b>Ranking de jugadores</b><span>4TA · CABALLEROS</span></header>
+      <div class="fila-r"><i>1</i><div class="nom">Diego Santoro<span>Open Padel</span></div><em style="width:100%"></em></div>
+      <div class="fila-r"><i>2</i><div class="nom">Maximiliano Wagner<span>Highland</span></div><em style="width:88%"></em></div>
+      <div class="fila-r tu"><i>3</i><div class="nom">Vos<span>Tu equipo</span></div><em style="width:76%"></em></div>
+      <div class="fila-r"><i>4</i><div class="nom">Lucas Panuncio<span>Las Vias</span></div><em style="width:64%"></em></div>
+      <div class="fila-r"><i>5</i><div class="nom">Benjamin Carluccio<span>Los Horneros</span></div><em style="width:52%"></em></div>
+      <div class="fila-r"><i>6</i><div class="nom">Santiago Amui<span>Campo Chico</span></div><em style="width:40%"></em></div>
+      <small>Imagen ilustrativa: el orden es solo un ejemplo y el diseño de la plataforma puede ser distinto.</small>
+    </div>
+  </div>
+  <div class="tira ap" aria-label="Fotos de las finales del Clausura 2026">
+    <div class="juego"><img loading="lazy" src="assets/img/juego-1.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-038.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-050.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-114.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-044.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-076.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-102.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-051.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/juego-2.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-081.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-053.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-055.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/juego-3.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-096.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-060.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-061.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-040.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-065.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/juego-4.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-093.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/tira-217.webp" alt="Jugando en las finales del Clausura 2026"><img loading="lazy" src="assets/img/juego-1.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-038.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-050.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-114.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-044.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-076.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-102.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-051.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/juego-2.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-081.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-053.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-055.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/juego-3.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-096.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-060.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-061.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-040.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-065.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/juego-4.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-093.webp" alt="" aria-hidden="true"><img loading="lazy" src="assets/img/tira-217.webp" alt="" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ ZONAS ============ -->
+<section class="zonas" id="zonas">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker"><b>Dónde se juega</b> · Elegí tu zona</div>
+      <h2>Tres zonas. <span class="am">Un mismo formato.</span></h2>
+      <p>Elegí tu zona y escribinos la palabra EQUIPO por WhatsApp. Te pasamos el detalle de tu categoría.</p>
+    </div>
+    <div class="zgrid">
+      <div class="zona ap">
+        <h3>Zona Norte</h3>
+        <div class="fmt">POR EQUIPOS</div>
+        <ul>
+          <li>Interclubes e intercountries: local y visitante</li>
+          <li>Jugás contra equipos de tu zona</li>
+          <li>Equipos de 6 a 16 jugadores</li>
+          <li>3 dobles por serie, los domingos</li>
+        </ul>
+        <a class="btn wa" data-texto="EQUIPO - Zona Norte" href="https://wa.me/5491168539779?text=EQUIPO%20-%20Zona%20Norte">EQUIPO · Zona Norte</a>
+      </div>
+      <div class="zona ap">
+        <span class="nuevo">NUEVO</span>
+        <h3>Zona Oeste</h3>
+        <div class="fmt">AHORA POR EQUIPOS</div>
+        <ul>
+          <li>Interclubes e intercountries: local y visitante</li>
+          <li>Jugás contra equipos del Oeste</li>
+          <li>Equipos de 6 a 16 jugadores</li>
+          <li>3 dobles por serie, los domingos</li>
+        </ul>
+        <a class="btn wa" data-texto="EQUIPO - Zona Oeste" href="https://wa.me/5491168539779?text=EQUIPO%20-%20Zona%20Oeste">EQUIPO · Zona Oeste</a>
+      </div>
+      <div class="zona ap">
+        <span class="nuevo">NUEVO</span>
+        <h3>CABA</h3>
+        <div class="fmt">AHORA POR EQUIPOS</div>
+        <ul>
+          <li>Interclubes e intercountries: local y visitante</li>
+          <li>Jugás contra equipos de CABA</li>
+          <li>Equipos de 6 a 16 jugadores</li>
+          <li>3 dobles por serie, los domingos</li>
+        </ul>
+        <a class="btn wa" data-texto="EQUIPO - CABA" href="https://wa.me/5491168539779?text=EQUIPO%20-%20CABA">EQUIPO · CABA</a>
+      </div>
+    </div>
+    <div class="comun ap">
+      <span>Categorías de 4ta a 8va</span><span>Damas y caballeros</span><span>Arranca en marzo de 2027</span><span>Mismo precio en las tres zonas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LA FINAL ============ -->
+<section id="final">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker"><b>Así se vive</b> · Finales del Clausura 2026</div>
+      <h2>Esto te espera <span class="am">al final del camino.</span></h2>
+      <p>Todas las zonas en un solo evento, con premiación, copas y festejo. Así terminó la última temporada.</p>
+      <div class="datos-final"><span><b>172</b> jugadores</span><span><b>16</b> categorías</span><span><b>8</b> canchas</span><span>World Padel Center Pilar</span></div>
+    </div>
+    <div class="mosaico">
+      <figure class="m1 esq ap"><img loading="lazy" src="assets/img/final-festejo.webp" alt="Campeonas festejando con papel picado y la bandera de su club"></figure>
+      <figure class="m2 ap"><img loading="lazy" src="assets/img/final-equipo.webp" alt="Un equipo campeón festeja con papel picado"></figure>
+      <figure class="m3 ap"><img loading="lazy" src="assets/img/final-campeones.webp" alt="Un equipo de caballeros festeja con la copa" style="object-position:72% 50%"></figure>
+      <figure class="m4 ap"><img loading="lazy" src="assets/img/final-cancha.webp" alt="Finalistas riendo en la premiación, con papel picado"></figure>
+      <figure class="m5 ap"><img loading="lazy" src="assets/img/final-campeonas.webp" alt="Un equipo de damas con medallas y copa"></figure>
+      <figure class="m6 ap"><img loading="lazy" src="assets/img/equipos-damas.webp" alt="Un equipo de damas festeja en la cancha"></figure>
+      <figure class="m7 esq ap"><img loading="lazy" src="assets/img/equipos-abrazo.webp" alt="Un equipo de caballeros abrazado en la cancha"></figure>
+    </div>
+    <div class="voces-eq">
+      <blockquote class="ap"><p>“En la fase de grupos llegamos 8 equipos con diferencia de 2 puntos: súper peleado. Hasta el último partido no se sabe en qué posición terminás. Y lo que destaco es el espíritu de equipo y de grupo que hay en todos los que juegan.”</p><cite><b>San Isidro Labrador</b>Campeones de 5ta · Zona Norte</cite></blockquote>
+      <blockquote class="ap"><p>“La pasamos increíble, fue un torneo muy parejo. Muy buena la organización durante todo el año, siempre al pie del cañón para darnos una mano. Sin dudas volveremos a anotarnos para pelear por el ascenso a 4ta.”</p><cite><b>Vairo Benavidez</b>Subcampeones de 5ta · Zona Norte</cite></blockquote>
+    </div>
+    <div class="voces">
+      <blockquote class="ap"><p>“Se armó un grupo hermoso, de esos que trascienden el resultado”</p><cite>Subcampeona del Clausura 2026 · Damas 5ta</cite></blockquote>
+      <blockquote class="ap"><p>“La organización @aptlaliga excelente siempre respondiendo todas mis inquietudes y buscando soluciones”</p><cite>Finalista del Clausura 2026</cite></blockquote>
+      <blockquote class="ap"><p>“en estas experiencias vividas se gana mucho más que en un resultado”</p><cite>Jugadora del Clausura 2026 · Damas 5ta</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMINO ============ -->
+<section class="camino" id="camino">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker" style="color:#DCE4F5"><b>El año completo</b> · Temporada 2027</div>
+      <h2>No es un torneo. <span class="am">Es todo el año.</span></h2>
+      <p>Dos torneos, un Master Final y, en el medio, más padel para vos y tu equipo.</p>
+    </div>
+    <div class="anio">
+      <div class="mes ap"><span>Marzo</span><h3>Arranca el Apertura</h3><p>Fase de grupos, playoffs y finales, en tu zona y en tu categoría.</p></div>
+      <div class="mes ap"><span>Agosto</span><h3>Arranca el Clausura</h3><p>El segundo torneo del año, con otro título en juego.</p></div>
+      <div class="mes fin ap"><span>Noviembre</span><h3>Master Final</h3><p>Campeón del Apertura contra campeón del Clausura, para definir al mejor del año.</p></div>
+    </div>
+    <div class="extra">
+      <figure class="esq ap"><img loading="lazy" src="assets/img/americano-damas.webp" alt="Jugadoras del torneo americano de damas en Punto Padl"><figcaption>Americano de damas 5ta y 6ta · Junto a la comunidad de Padel Chic · Punto Padl, Pilar</figcaption></figure>
+      <div class="ap">
+        <div class="kicker" style="color:#DCE4F5"><b>Y en el medio</b> · Durante todo el año</div>
+        <ul>
+          <li><b>Torneos mixtos</b><span>Damas y caballeros en la misma cancha, como el de junio de 2026.</span></li>
+          <li><b>Torneos americanos</b><span>De un día, como los de damas 5ta y 6ta en Punto Padl, junto a la comunidad de chicas de Padel Chic.</span></li>
+          <li><b>Canchas abiertas</b><span>Jornadas para venir a jugar fuera del torneo.</span></li>
+          <li><b>Clínicas de padel</b><span>Con entrenadores reconocidos, como Fabián Chozas.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="extra-2">
+      <figure class="ap"><img loading="lazy" src="assets/img/mixto-1.webp" alt="Jugadoras y jugadores del torneo mixto de junio de 2026"><figcaption>Torneo mixto · Junio 2026</figcaption></figure>
+      <figure class="ap"><img loading="lazy" src="assets/img/mixto-2.webp" alt="Otro grupo del torneo mixto de junio de 2026"><figcaption>Torneo mixto · Junio 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPONSORS ============ -->
+<div class="spons">
+  <div class="cont">
+    <div class="kicker">Nos acompañan</div>
+    <ul>
+      <li><img loading="lazy" src="assets/img/sp-cigio.png" alt="Cigio" style="--h:71px"></li>
+      <li><img loading="lazy" src="assets/img/sp-ivess.png" alt="Ivess" style="--h:51px"></li>
+      <li><img loading="lazy" src="assets/img/sp-winar.png" alt="Winar" style="--h:42px"></li>
+      <li><img loading="lazy" src="assets/img/sp-boss.png" alt="Boss" style="--h:67px"></li>
+      <li><img loading="lazy" src="assets/img/sp-wellness.png" alt="The Wellness Project" style="--h:24px"></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ CIERRE ============ -->
+<section class="cierre" id="inscribir">
+  <img class="fondo" loading="lazy" src="assets/img/sede.webp" alt="">
+  <div class="cont ap">
+    <div class="kicker"><b>Apertura 2027</b> · Zona Norte · Zona Oeste · CABA</div>
+    <h2>Juntá a tu equipo. <span class="am">Nos vemos en marzo.</span></h2>
+    <p id="cierre-texto">El precio de hoy es de <strong data-precio>$590.000</strong> por equipo y sube el mes que viene.</p>
+    <a class="btn wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">Escribinos EQUIPO al <span style="white-space:nowrap">11 6853-9779</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="cont">
+    <img src="assets/img/logo.png" alt="Argentina Padel Tour La Liga">
+    <div>Jugás amateur. Lo vivís profesional.</div>
+    <div><a href="https://www.instagram.com/aptlaliga/" rel="noopener">Instagram @aptlaliga</a> · <a class="wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">WhatsApp 11 6853-9779</a></div>
+  </div>
+</footer>
+
+<div class="pie-fijo" id="pie">
+  <div><small>Hoy · por equipo</small><b data-precio>$590.000</b></div>
+  <a class="btn btn-chico wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">Escribinos EQUIPO</a>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+
+  /* ----- escalera de precios: marca sola el tramo de hoy ----- */
+  var tramos=[
+    {fin:"2027-01-01T00:00:00-03:00",precio:"$590.000",hasta:"hasta el 31/12",sube:"el 1 de enero"},
+    {fin:"2027-02-01T00:00:00-03:00",precio:"$650.000",hasta:"durante enero",sube:"el 1 de febrero"},
+    {fin:"2027-03-01T00:00:00-03:00",precio:"$750.000",hasta:"durante febrero",sube:"el 1 de marzo"},
+    {fin:"2027-04-01T00:00:00-03:00",precio:"$850.000",hasta:"durante marzo",sube:null}
+  ];
+  var ahora=new Date(), i=0;
+  while(i<tramos.length-1 && ahora>=new Date(tramos[i].fin)) i++;
+  var t=tramos[i], pasos=document.querySelectorAll("#escalera .esc");
+  pasos.forEach(function(el,k){
+    if(k<i) el.classList.add("paso");
+    if(k===i){ el.classList.add("hoy"); el.querySelector(".sube").textContent="PRECIO DE HOY"; }
+  });
+  document.querySelectorAll("[data-precio]").forEach(function(el){el.textContent=t.precio;});
+  document.querySelectorAll("[data-hasta]").forEach(function(el){el.textContent=t.hasta;});
+  var cuenta=document.getElementById("cuenta"), cierre=document.getElementById("cierre-texto");
+  if(t.sube){
+    var dias=Math.ceil((new Date(t.fin)-ahora)/864e5), sig=tramos[i+1].precio;
+    var cuando=dias<=1?"Mañana":"En "+dias+" días";
+    cuenta.innerHTML="<b>"+cuando+"</b> el precio sube a <b>"+sig+"</b>. Hoy tu equipo se inscribe por "+t.precio+".";
+    cierre.innerHTML="El precio de hoy es de <strong>"+t.precio+"</strong> por equipo y sube a "+sig+" "+t.sube+".";
+  } else {
+    cuenta.innerHTML="Último tramo de inscripción: <b>"+t.precio+"</b> por equipo. El Apertura arranca en marzo.";
+    cierre.innerHTML="Último tramo de inscripción: <strong>"+t.precio+"</strong> por equipo.";
+  }
+
+  /* ----- barra superior y barra inferior del celular ----- */
+  var barra=document.getElementById("barra"), pie=document.getElementById("pie");
+  function alScroll(){
+    barra.classList.toggle("fija",window.scrollY>40);
+    var fin=document.documentElement.scrollHeight-window.innerHeight-500;
+    pie.classList.toggle("ver",window.scrollY>window.innerHeight*.7 && window.scrollY<fin);
+  }
+  window.addEventListener("scroll",alScroll,{passive:true}); alScroll();
+
+  /* ----- aparición al bajar ----- */
+  var els=document.querySelectorAll(".ap");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("ok");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
+    els.forEach(function(el,k){el.style.transitionDelay=(k%4*70)+"ms";io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add("ok");}); }
+})();
+
+/* pase de fotos de la portada: una cada 3 segundos (las demás se cargan después, para no frenar la página) */
+(function(){
+  var caja=document.getElementById("pase"); if(!caja) return;
+  var cel=window.matchMedia("(max-width:640px)").matches;
+  var fotos=[["hero-2","32%","Una campeona levanta la copa"],["hero-3","32%","Dos jugadoras se abrazan después de ganar"],
+             ["hero-4","55%","Un equipo junta las manos sobre la red"],["hero-5","78%","Un equipo festeja amontonado en la cancha"]];
+  function armar(){
+    fotos.forEach(function(f){
+      var p=document.createElement("picture"), im=new Image();
+      im.alt=f[2]; im.src="assets/img/"+f[0]+(cel?"-cel":"")+".webp";
+      if(!cel) im.style.objectPosition=f[1]+" 40%"; else im.style.objectPosition="50% 30%";
+      p.appendChild(im); caja.insertBefore(p,caja.querySelector(".esquina"));
+    });
+    if(window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var ps=caja.querySelectorAll("picture"), i=0;
+    setInterval(function(){
+      var sig=(i+1)%ps.length, im=ps[sig].querySelector("img");
+      if(im && !im.complete) return;            // si todavía no bajó, espera a la próxima vuelta
+      ps[i].classList.remove("on"); ps[sig].classList.add("on"); i=sig;
+    },3000);
+  }
+  if(document.readyState==="complete") armar(); else window.addEventListener("load",armar);
+})();
+</script>
+</body>
+</html>
