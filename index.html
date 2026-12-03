@@ -51,8 +51,11 @@ h1,h2,h3{font-family:var(--titulo);font-weight:400;text-transform:uppercase;line
 /* ---------- barra superior ---------- */
 .barra{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s ease,border-color .25s ease;border-bottom:1px solid transparent}
 .barra.fija{background:rgba(14,17,22,.92);backdrop-filter:blur(10px);border-color:var(--linea)}
-.barra .cont{display:flex;align-items:center;justify-content:space-between;height:70px}
-.barra img{height:44px;width:auto}
+.barra .cont{display:flex;align-items:center;justify-content:space-between;height:88px}
+.barra img{height:64px;width:auto}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+.marca span{font-family:var(--titulo);font-size:1.75rem;letter-spacing:.05em;line-height:1;white-space:nowrap}
+.marca b{font-weight:400;color:var(--amarillo)}
 .barra nav{display:flex;gap:28px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .barra nav a{text-decoration:none;opacity:.8}
 .barra nav a:hover{opacity:1;color:var(--amarillo)}
@@ -165,7 +168,8 @@ section{padding:clamp(72px,11vw,140px) 0}
 @keyframes pasar{to{transform:translateX(calc(-50% - 7px))}}
 
 /* zonas */
-.zonas{background:var(--negro-2)}
+.zonas{background:var(--negro-2);padding-bottom:clamp(44px,5vw,72px)}
+.clubes{padding-top:clamp(52px,6vw,84px)}
 .zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .zona{border:1px solid var(--linea);border-radius:6px;padding:30px 28px 28px;background:var(--negro);display:flex;flex-direction:column;position:relative}
 .zona .nuevo{position:absolute;top:22px;right:22px;font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--negro);background:var(--amarillo);padding:.4em .65em;border-radius:3px}
@@ -181,6 +185,17 @@ section{padding:clamp(72px,11vw,140px) 0}
 .regla span{display:block;margin-top:6px;color:var(--gris);font-size:.95rem;max-width:34em}
 .comun span{border:1px solid var(--linea);border-radius:999px;padding:.55em 1.1em;font-size:.84rem;font-weight:600;color:#DCE4F5}
 
+/* preguntas */
+.faq .lista{max-width:880px;margin-top:10px;border-top:1px solid var(--linea)}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-weight:700;font-size:1.06rem;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;color:var(--amarillo);font-family:var(--titulo);font-size:2rem;line-height:.7}
+.faq details[open] summary::after{content:"3"}
+.faq summary:hover{color:var(--amarillo)}
+.faq details p{margin:0 0 24px;color:var(--gris);max-width:46em}
+.faq details p strong{color:var(--blanco)}
+.cta-clubes{margin-top:30px}
 /* clubes */
 .escudos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
 .escudos li{display:flex;flex-direction:column;gap:9px;text-align:center}
@@ -274,8 +289,11 @@ footer a:hover{color:var(--amarillo)}
 @media (prefers-reduced-motion:reduce){.juego{animation:none}.tira{overflow-x:auto}.js .ap{opacity:1;transform:none;transition:none}.cinta div{animation:none}html{scroll-behavior:auto}}
 
 /* ---------- tablet ---------- */
+@media (min-width:981px) and (max-width:1240px){.barra nav{gap:16px;font-size:.68rem;white-space:nowrap}.marca span{font-size:1.4rem}.barra img{height:56px}}
 @media (max-width:980px){
-  .barra nav{display:none}
+  .barra .cont{flex-wrap:wrap;height:auto;padding-top:9px}
+  .barra nav{order:3;flex:0 0 100%;overflow-x:auto;gap:22px;padding:11px 0 12px;font-size:.72rem;white-space:nowrap;scrollbar-width:none}
+  .barra nav::-webkit-scrollbar{display:none}
   /* portada apilada: foto arriba, texto abajo */
   .hero{display:flex;flex-direction:column-reverse;min-height:0}
   .hero-foto{height:62svh;min-height:380px;clip-path:none;margin:0}
@@ -294,7 +312,7 @@ footer a:hover{color:var(--amarillo)}
 /* ---------- celular ---------- */
 @media (max-width:640px){
   body{font-size:16px}
-  .barra .cont{height:60px}.barra img{height:38px}
+  .barra img{height:50px}.marca{gap:10px}.marca span{font-size:1.45rem}
   .hero-foto img{object-position:50% 18%}
   .hero .fila .btn{flex:1 1 100%;justify-content:center}
   .precio-hoy{flex-wrap:wrap}
@@ -330,13 +348,14 @@ footer a:hover{color:var(--amarillo)}
 <!-- ============ BARRA ============ -->
 <div class="barra" id="barra">
   <div class="cont">
-    <a href="#inicio" aria-label="APT La Liga, inicio"><img src="assets/img/logo.png" alt="Argentina Padel Tour La Liga"></a>
+    <a class="marca" href="#inicio" aria-label="APT La Liga, inicio"><img src="assets/img/logo-apt.png" alt="Argentina Padel Tour La Liga"><span>APT <b>La Liga</b></span></a>
     <nav aria-label="Secciones">
       <a href="#novedades">Lo nuevo</a>
       <a href="#precios">Precios</a>
       <a href="#ranking">Ranking</a>
       <a href="#zonas">Zonas</a>
       <a href="#reglamento">Reglamento</a>
+      <a href="#faq">Preguntas</a>
     </nav>
     <a class="btn btn-chico wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">Inscribir mi equipo</a>
   </div>
@@ -345,7 +364,7 @@ footer a:hover{color:var(--amarillo)}
 <!-- ============ HERO ============ -->
 <header class="hero" id="inicio">
   <div class="hero-txt">
-    <div class="kicker"><b>Apertura 2027</b> · Arranca en marzo</div>
+    <div class="kicker"><b>APT La Liga</b> · Apertura 2027</div>
     <h1><span>Armá tu equipo.</span><span class="am">Jugá el Apertura.</span></h1>
     <p class="baj">El circuito de padel amateur más grande de Buenos Aires ahora se juega <strong>por equipos en las tres zonas</strong>: Zona Norte, Zona Oeste y CABA.</p>
     <div class="precio-hoy" aria-live="polite">
@@ -535,29 +554,49 @@ footer a:hover{color:var(--amarillo)}
       <li><img loading="lazy" src="assets/img/clubes/afalp.webp" alt="Logo de Afalp"><span>Afalp</span></li>
       <li><img loading="lazy" src="assets/img/clubes/aranjuez.webp" alt="Logo de Aranjuez"><span>Aranjuez</span></li>
       <li><img loading="lazy" src="assets/img/clubes/aranzazu.webp" alt="Logo de Aranzazu"><span>Aranzazu</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/banco-nacion.webp" alt="Logo de Banco Nación"><span>Banco Nación</span></li>
       <li><img loading="lazy" src="assets/img/clubes/bm-sports.webp" alt="Logo de BM Sports"><span>BM Sports</span></li>
       <li><img loading="lazy" src="assets/img/clubes/campana-padel.webp" alt="Logo de Campana Padel"><span>Campana Padel</span></li>
       <li><img loading="lazy" src="assets/img/clubes/campo-chico.webp" alt="Logo de Campo Chico"><span>Campo Chico</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/devol-padel.webp" alt="Logo de Devol Padel"><span>Devol Padel</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/el-aljibe.webp" alt="Logo de El Aljibe"><span>El Aljibe</span></li>
       <li><img loading="lazy" src="assets/img/clubes/gattiker.webp" alt="Logo de Gattiker Padel"><span>Gattiker Padel</span></li>
       <li><img loading="lazy" src="assets/img/clubes/highland.webp" alt="Logo de Highland Park"><span>Highland Park</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/la-cantera.webp" alt="Logo de La Cantera"><span>La Cantera</span></li>
       <li><img loading="lazy" src="assets/img/clubes/la-palmera.webp" alt="Logo de La Palmera"><span>La Palmera</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/la-quinta.webp" alt="Logo de La Quinta Tenis y Padel"><span>La Quinta Tenis y Padel</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/las-praderas.webp" alt="Logo de Las Praderas"><span>Las Praderas</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/las-vias.webp" alt="Logo de Las Vias"><span>Las Vias</span></li>
       <li><img loading="lazy" src="assets/img/clubes/los-cardales-padel-club.webp" alt="Logo de Los Cardales"><span>Los Cardales</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/los-horneros.webp" alt="Logo de Los Horneros"><span>Los Horneros</span></li>
       <li><img loading="lazy" src="assets/img/clubes/marinas-golf.webp" alt="Logo de Marinas Golf"><span>Marinas Golf</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/melian.webp" alt="Logo de Melian Tenis y Padel"><span>Melian Tenis y Padel</span></li>
       <li><img loading="lazy" src="assets/img/clubes/nautico.webp" alt="Logo de Nautico Escobar"><span>Nautico Escobar</span></li>
       <li><img loading="lazy" src="assets/img/clubes/north-padel.webp" alt="Logo de North Padel"><span>North Padel</span></li>
       <li><img loading="lazy" src="assets/img/clubes/open-padel.webp" alt="Logo de Open Padel"><span>Open Padel</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/padel-club-mitre.webp" alt="Logo de Padel Club Mitre"><span>Padel Club Mitre</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/padel-haus.webp" alt="Logo de Padel Haus"><span>Padel Haus</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/padel-pro.webp" alt="Logo de Padel Pro"><span>Padel Pro</span></li>
       <li><img loading="lazy" src="assets/img/clubes/pica-padel-club.webp" alt="Logo de Pica Padel Club"><span>Pica Padel Club</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/pinguinos.webp" alt="Logo de Pingüinos"><span>Pingüinos</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/punto-padl.webp" alt="Logo de Punto Padl"><span>Punto Padl</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/rincon-campana.webp" alt="Logo de Rincon Campana"><span>Rincon Campana</span></li>
       <li><img loading="lazy" src="assets/img/clubes/roman-padel-academy.webp" alt="Logo de Roman Padel Academy"><span>Roman Padel Academy</span></li>
       <li><img loading="lazy" src="assets/img/clubes/san-fer-padel.webp" alt="Logo de San Fer Padel"><span>San Fer Padel</span></li>
       <li><img loading="lazy" src="assets/img/clubes/san-isidro-labrador.webp" alt="Logo de San Isidro Labrador"><span>San Isidro Labrador</span></li>
       <li><img loading="lazy" src="assets/img/clubes/saque-y-volea.webp" alt="Logo de Saque y Volea"><span>Saque y Volea</span></li>
       <li><img loading="lazy" src="assets/img/clubes/team-bancalari.webp" alt="Logo de Team Bancalari"><span>Team Bancalari</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/team-campo.webp" alt="Logo de Team Campo"><span>Team Campo</span></li>
       <li><img loading="lazy" src="assets/img/clubes/the-padel-spot.webp" alt="Logo de The Padel Spot"><span>The Padel Spot</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/torcuadel.webp" alt="Logo de Torcuadel"><span>Torcuadel</span></li>
       <li><img loading="lazy" src="assets/img/clubes/vairo-benavidez.webp" alt="Logo de Vairo Benavidez"><span>Vairo Benavidez</span></li>
       <li><img loading="lazy" src="assets/img/clubes/west-open.webp" alt="Logo de West Open"><span>West Open</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/wpc-campana.webp" alt="Logo de WPC Campana"><span>WPC Campana</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/wpc-nordelta.webp" alt="Logo de WPC Nordelta"><span>WPC Nordelta</span></li>
+      <li><img loading="lazy" src="assets/img/clubes/wpc-pilar.webp" alt="Logo de WPC Pilar"><span>WPC Pilar</span></li>
     </ul>
-    <ul class="mas-clubes ap"><li>Banco Nación</li><li>Devol Padel</li><li>El Aljibe</li><li>La Cantera</li><li>La Quinta Tenis y Padel</li><li>Las Praderas</li><li>Las Vias</li><li>Los Horneros</li><li>Melian Tenis y Padel</li><li>Padel Club Mitre</li><li>Padel Haus</li><li>Padel Pro</li><li>Pingüinos</li><li>Punto Padl</li><li>Rincon Campana</li><li>Team Campo</li><li>Torcuadel</li><li>WPC Campana</li><li>WPC Nordelta</li><li>WPC Pilar</li></ul>
     <p class="nota-clubes">Equipos del Clausura 2026 en Zona Norte.</p>
+    <div class="cta-clubes ap"><a class="btn wa" data-texto="EQUIPO - Zona Norte" href="https://wa.me/5491168539779?text=EQUIPO%20-%20Zona%20Norte">Sumá a tu club</a></div>
   </div>
 </section>
 
@@ -620,6 +659,27 @@ footer a:hover{color:var(--amarillo)}
       <figure class="ap"><img loading="lazy" src="assets/img/mixto-1.webp" alt="Jugadoras y jugadores del torneo mixto de junio de 2026"><figcaption>Torneo mixto · Junio 2026</figcaption></figure>
       <figure class="ap"><img loading="lazy" src="assets/img/mixto-2.webp" alt="Otro grupo del torneo mixto de junio de 2026"><figcaption>Torneo mixto · Junio 2026</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="faq" id="faq">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker"><b>Preguntas frecuentes</b> · Antes de anotarte</div>
+      <h2>Lo que todos <span class="am">preguntan.</span></h2>
+    </div>
+    <div class="lista ap">
+      <details open><summary>¿Cuántos jugadores necesito para armar un equipo?</summary><p>De <strong>6 a 16 jugadores</strong>. En la fase de grupos juegan 4 por domingo (2 dobles) y en playoffs juegan 6 (3 dobles), así que con plantel largo se pueden ir turnando.</p></details>
+      <details><summary>¿Cuándo se juega y cuántos partidos son?</summary><p><strong>Un partido por domingo, entre las 9 y las 15 hs.</strong> Todos los equipos juegan mínimo 7 partidos por torneo y, si tu equipo clasifica a playoffs, pueden ser hasta 11. Cada doble se juega al mejor de tres sets, con punto de oro.</p></details>
+      <details><summary>¿En qué categoría me anoto?</summary><p>Hay de <strong>4ta a 8va, en damas y en caballeros</strong>. Si es la primera vez de tu equipo, lo anotás en la categoría que mejor represente su nivel. En las primeras fechas la organización mira los partidos y puede reubicar a un equipo si quedó claramente por arriba o por abajo del resto.</p></details>
+      <details><summary>¿Dónde se juega?</summary><p>De <strong>local y visitante</strong>, contra equipos de tu misma zona. Para ser local hacen falta dos canchas; si tu club tiene una sola, los dos dobles se juegan uno atrás del otro. Y si un domingo no tenés canchas, podés usar otra sede o pedirle una mano a la organización.</p></details>
+      <details><summary>¿Qué pasa si llueve?</summary><p><strong>No se pierde el partido por la lluvia.</strong> Se reprograma de común acuerdo entre los capitanes o se pasa a una sede techada, con ayuda de la organización.</p></details>
+      <details><summary>¿Y si un domingo mi equipo no puede?</summary><p>Los capitanes pueden <strong>acordar otro día u horario</strong> entre ellos y avisarle a la organización. Si no hay acuerdo, vale el horario del fixture.</p></details>
+      <details><summary>¿Cómo funcionan el precio y la seña?</summary><p>El precio es <strong>por equipo</strong>, igual en las tres zonas, y depende del mes en que pagás: cuanto antes, menos. Con una seña de $200.000 por equipo te queda congelado el valor del mes en que señaste. El detalle está en <a href="#precios">Precios</a>.</p></details>
+      <details><summary>¿Cómo anoto a mi equipo?</summary><p>Escribinos <strong>EQUIPO</strong> por WhatsApp al <span style="white-space:nowrap">11 6853-9779</span>. Te preguntamos zona y categoría y te pasamos los pasos para dejar al equipo inscripto.</p></details>
+    </div>
+    <p class="nota-clubes">El detalle completo está en el <a href="assets/docs/reglamento-apt-la-liga.pdf" download="Reglamento APT La Liga.pdf">reglamento (PDF)</a>.</p>
   </div>
 </section>
 
