@@ -182,6 +182,19 @@ section{padding:clamp(72px,11vw,140px) 0}
 .zona .btn{margin-top:auto;justify-content:center}
 .comun{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .regla{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;margin-top:26px;padding:24px 28px;border:1px solid var(--linea);border-left:3px solid var(--amarillo);border-radius:6px;background:var(--negro)}
+.fiscal{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:clamp(22px,4vw,48px);align-items:center;margin-top:26px;padding:clamp(18px,3vw,30px);border:1px solid var(--linea);border-left:3px solid #2887BF;border-radius:6px;background:var(--negro)}
+.fiscal video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
+.fiscal h3{font-family:var(--titulo);font-weight:400;font-size:clamp(2.2rem,5vw,3.6rem);line-height:.95;text-transform:uppercase;margin:12px 0 14px}
+.fiscal p{color:var(--gris);margin:0;max-width:40em}
+.fiscal .fiscal-pie{margin-top:14px;font-size:.9rem;color:var(--gris-2)}
+.fiscal a{color:var(--blanco)}
+.insta{padding-top:clamp(52px,6vw,84px);padding-bottom:clamp(52px,6vw,84px)}
+.insta-grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
+.insta-grilla a{position:relative;display:block;border-radius:8px;overflow:hidden;text-decoration:none;color:var(--blanco);background:var(--negro-2)}
+.insta-grilla img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .3s}
+.insta-grilla a:hover img{transform:scale(1.04)}
+.insta-grilla span{display:block;padding:12px 14px;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+@media (max-width:760px){.fiscal{grid-template-columns:1fr}.fiscal-video{max-width:260px}.insta-grilla{grid-template-columns:1fr 1fr;gap:10px}}
 .regla.fisc{justify-content:flex-start;flex-wrap:nowrap;gap:26px;border-left-color:#2887BF}
 .regla.fisc span{max-width:46em}
 .regla .num{font-family:var(--titulo);font-size:4.2rem;line-height:.9;color:var(--amarillo);flex:none}
@@ -540,14 +553,39 @@ footer a:hover{color:var(--amarillo)}
       <span>Categorías de 4ta a 8va</span><span>Damas y caballeros</span><span>Arranca en marzo de 2027</span><span>Mismo precio en las tres zonas</span>
     <span>1 partido por domingo, entre las 9 y las 15 hs</span><span>Mínimo 7 partidos por torneo</span><span>Hasta 11 partidos si tu equipo clasifica</span>
     </div>
-    <div class="regla fisc ap">
-      <div class="num">+10</div>
-      <div><b>Fiscales en todas las zonas</b><span>Todas las fechas se fiscalizan. Nuestro equipo de fiscales cae por sorpresa a los partidos y recategoriza cada vez que hace falta, para que juegues contra equipos de tu nivel.</span></div>
+    <div class="fiscal ap" id="fiscales">
+      <div class="fiscal-video">
+        <video controls playsinline preload="none" poster="assets/img/javi-fiscal.webp"><source src="assets/video/javi-fiscal.mp4" type="video/mp4"></video>
+      </div>
+      <div class="fiscal-texto">
+        <div class="kicker"><b>Fiscalización</b> · En las tres zonas</div>
+        <h3><span class="am">+10 fiscales</span> recorriendo las sedes</h3>
+        <p>Todas las fechas se fiscalizan. Nuestro equipo de fiscales cae por sorpresa a los partidos y recategoriza cada vez que hace falta, para que juegues contra equipos de tu nivel.</p>
+        <p class="fiscal-pie">En el video, Javi: fiscal de La Liga, recorre las sedes todos los domingos. <a href="https://www.instagram.com/reel/DdmxeOtK8h_/" target="_blank" rel="noopener">Ver en Instagram</a></p>
+      </div>
     </div>
     <div class="regla ap" id="reglamento" style="scroll-margin-top:110px">
       <div><b>Reglamento de La Liga</b><span>Formato, series, playoffs, W.O. y todo lo que tiene que saber tu equipo antes de anotarse.</span></div>
       <a class="btn btn-linea" href="assets/docs/reglamento-apt-la-liga.pdf" download="Reglamento APT La Liga.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Descargar reglamento (PDF)</a>
     </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="insta" id="instagram">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker"><b>@aptlaliga</b> · Instagram</div>
+      <h2>La Liga se vive <span class="am">todas las semanas.</span></h2>
+      <p><strong>25,2K seguidores</strong> siguen cada fecha: resultados, fotos, reels y las finales.</p>
+    </div>
+    <div class="insta-grilla ap">
+      <a href="https://www.instagram.com/reel/Dgdg3vrKXVr/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/ig-clausura.webp" alt="Reel de la final del Clausura 2026"><span>Reel · Final del Clausura</span></a>
+      <a href="https://www.instagram.com/reel/DdmxeOtK8h_/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/ig-javi.webp" alt="Reel de Javi, fiscal de La Liga"><span>Reel · Javi, el fiscal</span></a>
+      <a href="https://www.instagram.com/aptlaliga/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/ig-campeonas.webp" alt="Campeonas del Clausura 2026 con la copa"><span>Fotos · Campeonas y campeones</span></a>
+      <a href="https://www.instagram.com/aptlaliga/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/ig-juego.webp" alt="Jugadora en las finales del Clausura 2026"><span>Fotos · Así se jugaron las finales</span></a>
+    </div>
+    <a class="btn btn-linea ap" href="https://www.instagram.com/aptlaliga/" target="_blank" rel="noopener">Seguir a @aptlaliga</a>
   </div>
 </section>
 
@@ -658,6 +696,7 @@ footer a:hover{color:var(--amarillo)}
       <div class="ap">
         <div class="kicker" style="color:#DCE4F5"><b>Y en el medio</b> · Durante todo el año</div>
         <ul>
+          <li><b>Un americano incluido en tu inscripción</b><span>Durante el primer semestre, para todas las categorías y con premios. Tu equipo ya lo tiene con la inscripción al Apertura.</span></li>
           <li><b>Torneos mixtos</b><span>Damas y caballeros en la misma cancha, como el de junio de 2026.</span></li>
           <li><b>Torneos americanos</b><span>De un día, como los de damas 5ta y 6ta en Punto Padl, junto a la comunidad de chicas de Padel Chic.</span></li>
           <li><b>Canchas abiertas</b><span>Jornadas para venir a jugar fuera del torneo.</span></li>
@@ -722,7 +761,7 @@ footer a:hover{color:var(--amarillo)}
   <div class="cont">
     <img src="assets/img/logo.png" alt="Argentina Padel Tour La Liga">
     <div>Jugás amateur. Lo vivís profesional.</div>
-    <div><a href="assets/docs/reglamento-apt-la-liga.pdf" download="Reglamento APT La Liga.pdf">Reglamento (PDF)</a> · <a href="https://www.instagram.com/aptlaliga/" rel="noopener">Instagram @aptlaliga</a> · <a class="wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">WhatsApp 11 6853-9779</a></div>
+    <div><a href="assets/docs/reglamento-apt-la-liga.pdf" download="Reglamento APT La Liga.pdf">Reglamento (PDF)</a> · <a href="https://www.instagram.com/aptlaliga/" rel="noopener">Instagram @aptlaliga</a> · <a href="https://apt-laliga.github.io/sponsors/" target="_blank" rel="noopener">Sponsors</a> · <a class="wa" data-texto="EQUIPO" href="https://wa.me/5491168539779?text=EQUIPO">WhatsApp 11 6853-9779</a></div>
   </div>
 </footer>
 
