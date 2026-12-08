@@ -188,6 +188,18 @@ section{padding:clamp(72px,11vw,140px) 0}
 .fiscal p{color:var(--gris);margin:0;max-width:40em}
 .fiscal .fiscal-pie{margin-top:14px;font-size:.9rem;color:var(--gris-2)}
 .fiscal a{color:var(--blanco)}
+.tuclub{border-top:1px solid var(--linea)}
+.tuclub-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:44px}
+.tuclub-tres div{border-top:3px solid var(--amarillo);padding-top:16px}
+.tuclub-tres h3{font-family:var(--titulo);font-weight:400;font-size:2rem;line-height:1;margin:0 0 8px;text-transform:uppercase}
+.tuclub-tres p{margin:0;opacity:.82;font-size:.95rem}
+.tuclub-abajo{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.tuclub-reels{display:grid;grid-template-columns:repeat(2,210px);gap:14px}
+.tuclub-reels a{display:block;border-radius:8px;overflow:hidden;text-decoration:none;color:var(--blanco);background:var(--negro-2)}
+.tuclub-reels img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.tuclub-reels span{display:block;padding:11px 13px;font-size:.78rem;font-weight:700}
+.tuclub-txt p{margin:12px 0 24px;font-weight:600;max-width:46ch}
+@media (max-width:760px){.tuclub-tres{grid-template-columns:1fr;gap:22px}.tuclub-abajo{grid-template-columns:1fr;gap:26px}.tuclub-reels{grid-template-columns:1fr 1fr}}
 .insta{padding-top:clamp(52px,6vw,84px);padding-bottom:clamp(52px,6vw,84px)}
 .insta-grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
 .insta-grilla a{position:relative;display:block;border-radius:8px;overflow:hidden;text-decoration:none;color:var(--blanco);background:var(--negro-2)}
@@ -650,6 +662,33 @@ footer a:hover{color:var(--amarillo)}
     </ul>
     <p class="nota-clubes">Equipos del Clausura 2026 en Zona Norte.</p>
     <div class="cta-clubes ap"><a class="btn wa" data-texto="EQUIPO - Zona Norte" href="https://wa.me/5491168539779?text=EQUIPO%20-%20Zona%20Norte">Sumá a tu club</a></div>
+  </div>
+</section>
+
+<!-- ============ TU CLUB ============ -->
+<section class="tuclub" id="tu-club">
+  <div class="cont">
+    <div class="enc ap">
+      <div class="kicker"><b>Clubes, profes y organizadores</b></div>
+      <h2>¿Tenés un club? <span class="am">Te llenamos el domingo.</span></h2>
+      <p>El domingo a la mañana es el horario más difícil de llenar. Nosotros llevamos equipos de La Liga a jugar a tu club y vos nos das un descuento en esos turnos.</p>
+    </div>
+    <div class="tuclub-tres ap">
+      <div><h3>Canchas llenas</h3><p>Equipos de La Liga jugando en tu club los domingos, durante todo el torneo.</p></div>
+      <div><h3>Tu club en @aptlaliga</h3><p>Mostramos tu club en nuestras redes, para que lo conozcan todos los jugadores de La Liga.</p></div>
+      <div><h3>Si sumás equipos, ganás</h3><p>Si tenés un club, sos profe u organizás torneos y traés equipos a La Liga, hay beneficios para vos. Escribinos y te contamos.</p></div>
+    </div>
+    <div class="tuclub-abajo ap">
+      <div class="tuclub-reels">
+        <a href="https://www.instagram.com/reel/DbUEVSFKwtr/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/club-wpc.webp" alt="Reel de Tomi presentando World Padel Center Pilar"><span>Reel · World Padel Center Pilar</span></a>
+        <a href="https://www.instagram.com/reel/DZ8eGTIKSx4/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/club-puntopadl.webp" alt="Reel de Tomi presentando Punto Padl"><span>Reel · Punto Padl</span></a>
+      </div>
+      <div class="tuclub-txt">
+        <div class="kicker">Así mostramos a los clubes en @aptlaliga</div>
+        <p>Ya trabajamos así con World Padel Center Pilar, .Padl, Open Tom, PPT Pilar y BM Sports, entre otros clubes.</p>
+        <a class="btn wa" data-texto="CLUB" href="https://wa.me/5491168539779?text=CLUB">Tengo un club</a>
+      </div>
+    </div>
   </div>
 </section>
 
